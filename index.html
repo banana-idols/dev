@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev Documentation & Portals</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --accent-color: #bb86fc;
+            --accent-hover: #ce93d8;
+            --border-color: #333;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        header h1 {
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+        header p {
+            color: #aaa;
+            font-size: 1.1rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+        .card-img-container {
+            width: 100%;
+            height: 220px;
+            background-color: #2a2a2a;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .card-content {
+            padding: 1.5rem;
+        }
+        .card-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+        .card-content p {
+            color: #aaa;
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+        }
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #121212;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+        footer {
+            text-align: center;
+            margin-top: 4rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Dev Documentation & Portals</h1>
+        <p>Інтерактивна документація та огляди проєктів</p>
+    </header>
+
+    <div class="container">
+        <!-- Gemini CLI -->
+        <div class="card">
+            <div class="card-img-container">
+                <img src="tools/Gemini CLI.svg" alt="Gemini CLI">
+            </div>
+            <div class="card-content">
+                <h3>Gemini CLI</h3>
+                <p>Інтерфейс командного рядка для взаємодії з асистентом Gemini.</p>
+                <a href="tools/Gemini CLI.svg" target="_blank" class="btn">Переглянути SVG</a>
+            </div>
+        </div>
+
+        <!-- Tools -->
+        <div class="card">
+            <div class="card-img-container">
+                <img src="tools/Tools.svg" alt="Tools">
+            </div>
+            <div class="card-content">
+                <h3>Development Tools</h3>
+                <p>Набір утиліт, скриптів та інструментів розробки.</p>
+                <a href="tools/Tools.svg" target="_blank" class="btn">Переглянути SVG</a>
+            </div>
+        </div>
+
+        <!-- Blender -->
+        <div class="card">
+            <div class="card-img-container">
+                <img src="tools/Blender.svg" alt="Blender">
+            </div>
+            <div class="card-content">
+                <h3>Blender 3D</h3>
+                <p>3D моделювання, анімація та візуалізація.</p>
+                <a href="tools/Blender.svg" target="_blank" class="btn">Переглянути SVG</a>
+            </div>
+        </div>
+
+        <!-- Linux -->
+        <div class="card">
+            <div class="card-img-container">
+                <img src="tools/Linux.svg" alt="Linux">
+            </div>
+            <div class="card-content">
+                <h3>Linux Systems</h3>
+                <p>Адміністрування, конфігурації та скрипти Linux.</p>
+                <a href="tools/Linux.svg" target="_blank" class="btn">Переглянути SVG</a>
+            </div>
+        </div>
+
+        <!-- MXLinux -->
+        <div class="card">
+            <div class="card-img-container">
+                <img src="tools/MXLinux.svg" alt="MX Linux">
+            </div>
+            <div class="card-content">
+                <h3>MX Linux</h3>
+                <p>Легко та ефективно налаштоване середовище MX Linux.</p>
+                <a href="tools/MXLinux.svg" target="_blank" class="btn">Переглянути SVG</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Dev Documentation. Powered by GitHub Pages.</p>
+    </footer>
+</body>
+</html>

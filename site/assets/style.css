@@ -1,0 +1,414 @@
+/* ============================================================
+   yvr.tools — dark link directory
+   Layout is based on the reference SVGs in dev/tools/
+   ============================================================ */
+
+:root {
+  --bg: #1e1e1e;
+  --text: #ffffff;
+  --desc: #dbdbdb;
+  --muted: #8a8a8a;
+  --logo: #898989;
+  --faint: #4b4b4b;
+
+  --font-body: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  --font-mono: "SF Mono", Menlo, "DejaVu Sans Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --gutter-left: 73px;
+  --gutter-right: 154px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: #fff;
+  color: #1e1e1e;
+}
+
+:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 10px 16px;
+  background: #fff;
+  color: #1e1e1e;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  left: 16px;
+  z-index: 10;
+}
+
+/* ------------------------------------------------------------
+   Page shell
+   ------------------------------------------------------------ */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 62px 74px 0 var(--gutter-left);
+}
+
+.brand {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--logo);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.brand:hover {
+  color: var(--text);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.4px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.meta__dash {
+  color: var(--muted);
+}
+
+.meta__temp {
+  color: var(--desc);
+}
+
+.meta__time {
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------
+   Main grid: table of contents + tools list
+   ------------------------------------------------------------ */
+
+.layout {
+  display: grid;
+  grid-template-columns: 367px 686px;
+  grid-template-rows: auto auto;
+  align-items: start;
+  margin-top: 80px;
+  padding: 0 var(--gutter-right) 0 var(--gutter-left);
+}
+
+.layout--single {
+  grid-template-columns: 1fr;
+}
+
+.page-title {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0 0 29px;
+  font-family: var(--font-mono);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.175em;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+/* Table of contents / left navigation */
+
+.toc {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.toc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc li {
+  margin: 0 0 23px;
+}
+
+.toc li:last-child {
+  margin-bottom: 0;
+}
+
+.toc a {
+  display: inline-block;
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 50px;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.toc a:hover {
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------------
+   Tools list
+   ------------------------------------------------------------ */
+
+.tool-list {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool {
+  height: 48px;
+  margin: 0 0 25px;
+}
+
+.tool:last-child {
+  margin-bottom: 0;
+}
+
+.tool__link {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  column-gap: 19px;
+  align-items: start;
+  text-decoration: none;
+  color: inherit;
+}
+
+.tool__icon {
+  display: block;
+  width: 48px;
+  height: 48px;
+}
+
+.tool__icon svg {
+  display: block;
+  width: 48px;
+  height: 48px;
+  overflow: visible;
+}
+
+.tool__body {
+  display: block;
+  padding-top: 7px;
+}
+
+.tool__desc {
+  display: block;
+  max-width: 640px;
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.03em;
+  color: var(--desc);
+  transition: color 0.2s ease;
+}
+
+.tool__url {
+  display: block;
+  margin-top: 5px;
+  font-size: 13px;
+  line-height: 15px;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.tool__link:hover .tool__desc,
+.tool__link:focus-visible .tool__desc {
+  color: var(--text);
+}
+
+.tool__link:hover .tool__url,
+.tool__link:focus-visible .tool__url {
+  color: var(--desc);
+}
+
+.tool__link:hover .tool__icon svg {
+  transform: scale(1.04);
+}
+
+.tool__icon svg {
+  transition: transform 0.2s ease;
+}
+
+/* ------------------------------------------------------------
+   MX Linux system report
+   ------------------------------------------------------------ */
+
+.report {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin-top: 15px;
+  max-width: 912px;
+}
+
+.layout--single .toc {
+  grid-row: 2;
+}
+
+.layout--single .report {
+  grid-row: 3;
+}
+
+.report pre {
+  margin: 0;
+  max-width: 912px;
+  font-family: "Noto Sans", var(--font-body);
+  font-size: 25.5px;
+  font-weight: 400;
+  line-height: 36px;
+  letter-spacing: 0;
+  color: var(--desc);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------
+   Footer
+   ------------------------------------------------------------ */
+
+.site-footer {
+  margin-top: auto;
+  padding: 96px var(--gutter-right) 59px 66px;
+}
+
+body.portal .site-footer {
+  padding-top: 77px;
+  padding-bottom: 110px;
+}
+
+/* The long system-report mockup ends with the inxi output. */
+body.report-page .site-footer {
+  display: none;
+}
+
+.site-footer span {
+  font-size: 57px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.115em;
+  color: var(--faint);
+}
+
+/* ------------------------------------------------------------
+   Responsive
+   ------------------------------------------------------------ */
+
+@media (max-width: 1180px) {
+  :root {
+    --gutter-left: 40px;
+    --gutter-right: 40px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .tool-list {
+    grid-column: 1;
+    grid-row: 3;
+    margin-top: 56px;
+  }
+
+  .page-title {
+    margin-bottom: 36px;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --gutter-left: 24px;
+    --gutter-right: 24px;
+  }
+
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding-top: 36px;
+  }
+
+  .meta {
+    font-size: 11px;
+    white-space: normal;
+  }
+
+  .layout {
+    margin-top: 52px;
+  }
+
+  .page-title {
+    font-size: 34px;
+    letter-spacing: 0.1em;
+    margin-bottom: 28px;
+  }
+
+  .toc a {
+    font-size: 28px;
+    line-height: 56px;
+  }
+
+  .tool__desc {
+    font-size: 13px;
+  }
+
+  .report pre {
+    font-size: 13px;
+    line-height: 24px;
+  }
+
+  .site-footer {
+    padding-top: 64px;
+    padding-bottom: 40px;
+  }
+
+  .site-footer span {
+    font-size: 32px;
+  }
+}
